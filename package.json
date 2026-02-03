@@ -1,0 +1,14 @@
+{
+  "name": "ai-api-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c green,blue \"pnpm --filter ai-api-backend dev\" \"pnpm --filter ai-api-frontend dev\"",
+    "dev:backend": "pnpm --filter ai-api-backend dev",
+    "dev:frontend": "pnpm --filter ai-api-frontend dev",
+    "build": "pnpm --filter ai-api-backend build && pnpm --filter ai-api-frontend build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
