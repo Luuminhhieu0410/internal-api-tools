@@ -1,5 +1,7 @@
 import { Send, Shield, Clock, AlertTriangle } from "lucide-react";
 import CodeBlock from "./CodeBlock";
+import { MAX_OUTPUT_TOKENS, MAX_PROMPT_LENGTH } from '../../../backend/src/constants/openAI';
+import { MAX_REQUESTS } from '../../../backend/src/constants/ratelimit';
 
 const requestExample = `{
   "prompt": "Explain what a REST API is in 2 sentences."
@@ -114,7 +116,7 @@ export default function EndpointCard() {
       >
         Send a text prompt and receive an AI-generated response. The request is
         proxied through the backend to keep API keys secure. Responses are
-        capped at 1024 output tokens.
+        capped at {MAX_OUTPUT_TOKENS} output tokens.
       </p>
 
       {/* Info Grid */}
@@ -138,17 +140,17 @@ export default function EndpointCard() {
         <InfoRow
           icon={<Clock size={16} color="var(--warning)" />}
           label="Rate Limit"
-          value="20 requests / minute"
+          value={`${MAX_REQUESTS} requests / minute`}
         />
         <InfoRow
           icon={<Send size={16} color="var(--info)" />}
           label="Max Prompt"
-          value="4,000 characters"
+          value={`${MAX_PROMPT_LENGTH} characters`}
         />
         <InfoRow
           icon={<AlertTriangle size={16} color="var(--warning)" />}
           label="Max Output"
-          value="1,024 tokens"
+          value={`${MAX_OUTPUT_TOKENS} tokens`}
         />
       </div>
 

@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { z } from "zod";
-
-const MAX_PROMPT_LENGTH = 4000;
+import { MAX_PROMPT_LENGTH } from "../constants/openAI";
 
 export const aiRequestSchema = z.object({
   prompt: z

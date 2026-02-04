@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Send, Loader2, AlertCircle } from "lucide-react";
+import { MAX_PROMPT_LENGTH } from "../../../backend/src/constants/openAI";
 
 interface ApiResponse {
   success: boolean;
@@ -55,7 +56,7 @@ export default function Playground() {
   };
 
   const charCount = prompt.length;
-  const maxChars = 4000;
+  const maxChars = MAX_PROMPT_LENGTH;
 
   return (
     <section>

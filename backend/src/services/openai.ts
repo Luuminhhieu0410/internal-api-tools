@@ -1,10 +1,9 @@
 import OpenAI from "openai";
 import { env } from "../config/env";
+import { MAX_OUTPUT_TOKENS, MODEL } from "../constants/openAI";
 
 const client = new OpenAI({ apiKey: env.OPENAI_API_KEY });
 
-const MAX_OUTPUT_TOKENS = 1024;
-const MODEL = "gpt-4o-mini";
 
 interface AiResponse {
   content: string;

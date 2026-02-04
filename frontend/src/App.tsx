@@ -66,8 +66,7 @@ export default function App() {
           gap: 6,
         }}
       >
-        Built with <Heart size={14} color="var(--error)" /> using Express +
-        React + TypeScript
+        Built with <Heart size={14} color="var(--error)" /> using PHP 
       </footer>
     </>
   );

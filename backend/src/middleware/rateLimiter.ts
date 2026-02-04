@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from "express";
+import { WINDOW_MS, MAX_REQUESTS } from "../constants/ratelimit";
 
 interface RateLimitEntry {
   count: number;
@@ -6,9 +7,6 @@ interface RateLimitEntry {
 }
 
 const store = new Map<string, RateLimitEntry>();
-
-const WINDOW_MS = 60_000; // 1 minute
-const MAX_REQUESTS = 20;
 
 // Clean up expired entries every 5 minutes
 setInterval(() => {

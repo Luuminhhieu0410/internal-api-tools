@@ -6,7 +6,7 @@ import { env } from "./config/env";
 import { rateLimiter } from "./middleware/rateLimiter";
 import { errorHandler } from "./middleware/errorHandler";
 import aiRouter from "./routes/ai";
-import { log } from "console";
+
 
 const app = express();
 // Security headers
